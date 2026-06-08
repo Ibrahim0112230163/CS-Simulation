@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TLS 1.3 0-RTT Replay Prevention in SEPP</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">SEPP Security Simulation</p>
+        <h1>TLS 1.3 0-RTT Replay Attack Prevention</h1>
+      </div>
+      <button id="runBtn" type="button">Run Simulation</button>
+    </header>
+
+    <main>
+      <section class="controls" aria-label="Simulation controls">
+        <label>
+          Requests per approach
+          <input id="requests" type="number" min="1" max="10000" value="100">
+        </label>
+        <label>
+          Replay attempts per request
+          <input id="replays" type="number" min="1" max="10" value="1">
+        </label>
+        <label>
+          Timestamp window
+          <span class="inputSuffix">
+            <input id="window" type="number" min="1" max="300" value="30">
+            <span>sec</span>
+          </span>
+        </label>
+        <label>
+          Max replay delay
+          <span class="inputSuffix">
+            <input id="delay" type="number" min="0" max="600" value="0">
+            <span>sec</span>
+          </span>
+        </label>
+        <label>
+          Cross-session attacks
+          <span class="inputSuffix">
+            <input id="crossSession" type="number" min="0" max="100" value="0">
+            <span>%</span>
+          </span>
+        </label>
+        <label>
+          Token tampering
+          <span class="inputSuffix">
+            <input id="tamper" type="number" min="0" max="100" value="0">
+            <span>%</span>
+          </span>
+        </label>
+        <label>
+          Latency jitter
+          <span class="inputSuffix">
+            <input id="jitter" type="number" min="0" max="50" value="10">
+            <span>%</span>
+          </span>
+        </label>
+      </section>
+
+      <section class="labNote">
+        <strong>Dynamic attack lab:</strong>
+        <span id="scenarioText">Exact replay attack with normal network jitter.</span>
+      </section>
+
+      <section class="summary" id="summary" aria-live="polite"></section>
+
+      <section class="charts" aria-label="Comparison charts">
+        <article>
+          <h2>Replay Risk</h2>
+          <canvas id="replayChart" width="640" height="320"></canvas>
+        </article>
+        <article>
+          <h2>Latency and Overhead</h2>
+          <canvas id="latencyChart" width="640" height="320"></canvas>
+        </article>
+      </section>
+
+      <section class="tableWrap">
+        <div class="sectionTitle">
+          <h2>Performance Comparison</h2>
+          <a href="/api/run?requests=100&replays=1&window=30" id="jsonLink">Open JSON</a>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Approach</th>
+              <th>Replay Success</th>
+              <th>Detection</th>
+              <th>Latency</th>
+              <th>Overhead</th>
+              <th>Memory</th>
+              <th>Replay Decisions</th>
+            </tr>
+          </thead>
+          <tbody id="resultRows"></tbody>
+        </table>
+      </section>
+
+      <section class="trace">
+        <div class="sectionTitle">
+          <h2>Message Trace</h2>
+          <p id="runStamp"></p>
+        </div>
+        <div id="traceGrid" class="traceGrid"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
